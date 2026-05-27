@@ -1,0 +1,41 @@
+---
+import { ui } from '../i18n/ui';
+
+interface Props { lang?: string; }
+const { lang = 'es' } = Astro.props;
+const t = ui[lang];
+const services = t.services.items.slice(0, 5);
+---
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <div class="brand">JPJ<b>·</b>Fix</div>
+      <p>{t.footer.tagline}</p>
+      <form class="newsletter" onsubmit="return false">
+        <input type="email" placeholder={t.footer.joinPh} aria-label={t.footer.joinPh} />
+        <button type="submit">{t.footer.join}</button>
+      </form>
+    </div>
+    <div>
+      <h4>{t.footer.servicesH}</h4>
+      <ul>{services.map((s: any) => (<li><a href="#services">{s.title}</a></li>))}</ul>
+    </div>
+    <div>
+      <h4>{t.footer.areasH}</h4>
+      <ul>{t.footer.areas.map((a: string) => (<li>{a}</li>))}</ul>
+    </div>
+    <div>
+      <h4>{t.footer.contactH}</h4>
+      <ul>
+        <li><a href="mailto:info@jpjfix.com">info@jpjfix.com</a></li>
+        <li><a href="tel:+17875550123">(787) 555-0123</a></li>
+        <li><a href="#">{t.footer.whatsapp}</a></li>
+        <li style="margin-top:.6rem"><a href="#">Instagram</a> · <a href="#">Houzz</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__bar">
+    <span>{t.footer.copyright}</span>
+    <span>{t.footer.legal}</span>
+  </div>
+</footer>

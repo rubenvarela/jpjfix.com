@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import { ui, defaultLang } from '../i18n/ui';
+
+interface Props { lang?: string; }
+const { lang = defaultLang } = Astro.props;
+const t = ui[lang] ?? ui[defaultLang];
+const origin = Astro.site ? Astro.site.origin : 'https://jpjfix.com';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <link rel="alternate" hreflang="es" href={`${origin}/es/`} />
+    <link rel="alternate" hreflang="en" href={`${origin}/en/`} />
+    <link rel="alternate" hreflang="x-default" href={`${origin}/es/`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_PR' : 'en_US'} />
+    <meta name="theme-color" content="#FAF8F4" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Google Tag Manager -->
+    <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-59LL4XNR');</script>
+    <!-- End Google Tag Manager -->
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-59LL4XNR" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <slot />
+    <script>
+      const hdr = document.getElementById('hdr');
+      if (hdr) addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 40));
+      const burger = document.getElementById('burger');
+      const menu = document.getElementById('menu');
+      if (burger && menu) burger.addEventListener('click', () => menu.classList.toggle('open'));
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

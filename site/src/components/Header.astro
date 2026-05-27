@@ -1,0 +1,29 @@
+---
+import { ui } from '../i18n/ui';
+import { switchLangPath } from '../i18n/utils';
+
+interface Props { lang?: string; }
+const { lang = 'es' } = Astro.props;
+const t = ui[lang];
+const other = lang === 'es' ? 'en' : 'es';
+const altHref = switchLangPath(Astro.url.pathname, other);
+---
+<header id="hdr">
+  <div class="wrap nav">
+    <a href={`/${lang}/`} class="brand">JPJ<b>·</b>Fix</a>
+    <nav class="nav__links" id="menu">
+      <a href="#services">{t.nav.services}</a>
+      <a href="#work">{t.nav.work}</a>
+      <a href="#process">{t.nav.process}</a>
+      <a href="#maker">{t.nav.about}</a>
+      <a href="#contact">{t.nav.contact}</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="langtoggle" href={altHref} hreflang={other}
+         aria-label={other === 'en' ? 'Switch to English' : 'Cambiar a español'}>{other.toUpperCase()}</a>
+      <a href="tel:+17875550123" class="nav__phone">(787) 555-0123</a>
+      <a href="#contact" class="btn btn--solid">{t.nav.book}</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>

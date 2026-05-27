@@ -1,0 +1,149 @@
+---
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { ui } from '../i18n/ui';
+
+interface Props { lang?: string; }
+const { lang = 'es' } = Astro.props;
+const t = ui[lang];
+const workPh = ['ph--3', 'ph--2', 'ph--5'];
+---
+<Header lang={lang} />
+<main id="main">
+  <!-- 1. HERO (split) -->
+  <section class="wrap hero">
+    <div class="hero__text reveal">
+      <span class="eyebrow">{t.hero.eyebrow}</span>
+      <h1>{t.hero.h1}</h1>
+      <p class="lead">{t.hero.lead}</p>
+      <div class="hero__cta">
+        <a href="#contact" class="btn btn--solid">{t.hero.cta}</a>
+        <a href="tel:+17875550123" class="btn btn--ghost">☎ (787) 555-0123</a>
+      </div>
+    </div>
+    <div class="hero__img reveal">
+      <div class="ph ph--3"><span class="ph__tag">{t.hero.heroTag}</span></div>
+    </div>
+  </section>
+
+  <!-- 2. TRUST -->
+  <div class="trust">
+    <div class="wrap trust__row">
+      <span><span class="stars">★★★★★</span> <b>4.9</b> {t.trust.google}</span>
+      <span><b>{t.trust.licensed}</b></span>
+      <span><b>{t.trust.nkba}</b></span>
+      <span><b>{t.trust.guarantee}</b></span>
+      <span>{t.trust.serving}</span>
+    </div>
+  </div>
+
+  <!-- 3. SERVICES -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">{t.services.eyebrow}</span>
+        <h2>{t.services.h2}</h2>
+        <p class="lead">{t.services.lead}</p>
+      </div>
+      <div class="grid--3 reveal">
+        {t.services.items.map((s: any, i: number) => (
+          <div class="svc">
+            <span class="svc__no">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+            <a href="#contact">{t.services.more}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WORK -->
+  <section class="section" id="work" style="padding-top:0">
+    <div class="wrap">
+      <div class="head reveal"><span class="eyebrow">{t.work.eyebrow}</span><h2>{t.work.h2}</h2></div>
+      <div class="work">
+        {t.work.projects.map((p: any, i: number) => (
+          <article class="proj reveal">
+            <div class={`ph ${workPh[i] ?? 'ph--1'}`}><span class="ph__tag">{p.photoTag}</span></div>
+            <h3>{p.title}</h3>
+            <span class="label">{p.loc}</span>
+            <div class="tags">{p.tags.map((tg: string) => (<span class="tag">{tg}</span>))}</div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WHY -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="head reveal"><span class="eyebrow">{t.why.eyebrow}</span><h2>{t.why.h2}</h2></div>
+      <div class="why reveal">
+        {t.why.items.map((it: any) => (<div class="why__item"><h3>{it.h}</h3><p>{it.p}</p></div>))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PROCESS -->
+  <section class="section process" id="process">
+    <div class="wrap">
+      <div class="head reveal"><span class="eyebrow">{t.process.eyebrow}</span><h2>{t.process.h2}</h2></div>
+      <div class="steps reveal">
+        {t.process.steps.map((s: any) => (<div class="step"><h3>{s.h}</h3><p>{s.p}</p></div>))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. QUOTES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="quotes">
+        {t.quotes.map((q: any) => (
+          <blockquote class="quote reveal">
+            <span class="stars">★★★★★</span>
+            <p>{q.quote}</p>
+            <footer>{q.who}</footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. MAKER -->
+  <section class="section" id="maker" style="padding-top:0">
+    <div class="wrap maker">
+      <div class="ph ph--3 reveal"><span class="ph__tag">{t.maker.photoTag}</span></div>
+      <div class="reveal">
+        <span class="eyebrow">{t.maker.eyebrow}</span>
+        <h2>{t.maker.h2}</h2>
+        <p>{t.maker.p1}</p>
+        <p>{t.maker.p2}</p>
+        <a href="#contact" class="btn btn--ghost">{t.maker.btn}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. PRICING -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="pricing reveal">
+        <span class="eyebrow">{t.pricing.eyebrow}</span>
+        <h2>{t.pricing.h2}</h2>
+        <p class="lead">{t.pricing.lead}</p>
+        <a href="#contact" class="btn btn--solid">{t.pricing.btn}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. CTA -->
+  <section class="section cta" id="contact">
+    <div class="wrap reveal">
+      <span class="eyebrow">{t.cta.eyebrow}</span>
+      <h2>{t.cta.h2}</h2>
+      <p class="lead">{t.cta.lead}</p>
+      <a href="#" class="btn btn--light">{t.cta.btn}</a>
+    </div>
+  </section>
+</main>
+<Footer lang={lang} />
