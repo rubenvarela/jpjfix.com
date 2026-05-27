@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JPJ Fix — Custom Cabinetry & Carpentry (Prototype B · Bright Studio)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF8F4; --surface:#FFFFFF; --surface-2:#F3EEE5; --ink:#20302A;
+    --text:#1F1D1A; --muted:#6F6860; --line:#E6DFD3;
+    --accent:#2C4A3E; --accent-soft:#38604f; --gold:#C2982E;
+    --maxw:1200px; --pad:clamp(20px,5vw,64px);
+    --font:"Hanken Grotesk",system-ui,sans-serif;
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.02em}
+  h1{font-size:clamp(2.3rem,5.2vw,4.4rem);font-weight:800}
+  h2{font-size:clamp(1.8rem,3.4vw,2.8rem)}
+  h3{font-size:clamp(1.15rem,1.5vw,1.4rem)}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+  .eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .lead{color:var(--muted);font-size:clamp(1rem,1.3vw,1.18rem);max-width:48ch}
+  .section{padding-block:clamp(64px,9vw,128px)}
+  .btn{display:inline-flex;align-items:center;gap:.5em;font-weight:700;font-size:.92rem;padding:.9em 1.6em;border-radius:8px;transition:.25s;cursor:pointer;border:1.5px solid transparent}
+  .btn--solid{background:var(--accent);color:#fff}
+  .btn--solid:hover{background:var(--accent-soft)}
+  .btn--ghost{border-color:var(--accent);color:var(--accent)}
+  .btn--ghost:hover{background:var(--accent);color:#fff}
+  .btn--light{background:#fff;color:var(--accent)}.btn--light:hover{background:var(--surface-2)}
+  .label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+  .ph{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--g1,#d9cdb6),var(--g2,#efe8d8));isolation:isolate}
+  .ph::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.06;mix-blend-mode:multiply;z-index:0}
+  .ph__tag{position:absolute;left:14px;bottom:12px;z-index:1;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(31,29,26,.66);background:rgba(255,255,255,.6);backdrop-filter:blur(3px);padding:.4em .7em;border-radius:6px;font-weight:600}
+  .ph--1{--g1:#d9cdb6;--g2:#efe8d8}.ph--2{--g1:#bcc6b0;--g2:#e3e8d8}
+  .ph--3{--g1:#cdb393;--g2:#ece0cf}.ph--4{--g1:#bcccd0;--g2:#e6edee}
+  .ph--5{--g1:#d9b9a6;--g2:#efe2d8}.ph--6{--g1:#cfc8bd;--g2:#ece8e0}
+
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
+  header.scrolled{background:rgba(250,248,244,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.05rem}
+  .brand{font-size:1.4rem;font-weight:800;letter-spacing:-.02em}
+  .brand b{color:var(--accent)}
+  .nav__links{display:flex;gap:1.6rem;align-items:center;font-size:.88rem;font-weight:500}
+  .nav__links a{color:var(--text);transition:.2s}.nav__links a:hover{color:var(--accent)}
+  .nav__cta{display:flex;gap:.7rem;align-items:center}
+  .nav__phone{font-weight:700;font-size:.9rem;color:var(--accent)}
+  .langtoggle{background:none;border:1.5px solid var(--line);color:var(--muted);font-family:var(--font);font-size:.72rem;font-weight:700;letter-spacing:.08em;padding:.4em .7em;border-radius:6px;cursor:pointer;transition:.2s}
+  .langtoggle:hover{border-color:var(--accent);color:var(--accent)}
+  .burger{display:none;background:none;border:0;color:var(--text);font-size:1.5rem;cursor:pointer}
+
+  /* split hero */
+  .hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(2rem,5vw,5rem);padding-top:90px;padding-bottom:40px}
+  .hero__text{max-width:30ch}
+  .hero h1{margin:.3em 0 .55em}
+  .hero__cta{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem}
+  .hero__img{height:min(82vh,720px);align-self:stretch}
+  .hero__img .ph{height:100%}
+
+  .trust{background:var(--surface-2);border-block:1px solid var(--line)}
+  .trust__row{display:flex;flex-wrap:wrap;gap:1.2rem 2.5rem;align-items:center;justify-content:center;padding-block:1.2rem;font-size:.82rem;color:var(--muted)}
+  .trust__row b{color:var(--text);font-weight:700}
+  .stars{color:var(--gold);letter-spacing:.08em}
+
+  .head{max-width:60ch;margin-bottom:clamp(2rem,4vw,3.5rem)}
+  .head h2{margin:.4em 0 .5em}
+  .grid--3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .svc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.8rem;display:flex;flex-direction:column;gap:.6rem;min-height:220px;transition:.3s}
+  .svc:hover{transform:translateY(-4px);box-shadow:0 16px 36px -18px rgba(44,74,62,.4);border-color:transparent}
+  .svc__no{color:var(--accent);font-weight:800;font-size:1.05rem}
+  .svc h3{margin-top:auto}
+  .svc p{color:var(--muted);font-size:.92rem}
+  .svc a{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-top:.4rem}
+
+  .work{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+  .proj .ph{aspect-ratio:4/5}
+  .proj h3{margin:1rem 0 .2rem;font-size:1.2rem}
+  .proj .tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+  .tag{font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--surface-2);padding:.35em .7em;border-radius:20px;font-weight:600}
+
+  .why{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+  .why__item{border-top:3px solid var(--accent);padding-top:1.1rem}
+  .why__item h3{font-size:1.1rem;margin-bottom:.4rem}
+  .why__item p{color:var(--muted);font-size:.9rem}
+
+  .process{background:var(--surface-2);border-block:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem;margin-top:2.5rem;counter-reset:s}
+  .step{position:relative;padding-top:3.4rem}
+  .step::before{counter-increment:s;content:"0" counter(s);position:absolute;top:0;font-weight:800;font-size:1.9rem;color:var(--accent);opacity:.4}
+  .step h3{font-size:1.02rem;margin-bottom:.3rem}.step p{color:var(--muted);font-size:.86rem}
+
+  .quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+  .quote{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2rem}
+  .quote p{font-size:1.25rem;line-height:1.45;font-weight:500}
+  .quote footer{margin-top:1.2rem;color:var(--muted);font-size:.84rem}
+  .quote .stars{display:block;margin-bottom:1rem;font-size:1.05rem}
+
+  .maker{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+  .maker .ph{aspect-ratio:1/1}
+  .maker h2{margin:.4em 0}.maker p{color:var(--muted);margin-bottom:1rem}
+
+  .pricing{background:var(--surface-2);border:1px solid var(--line);border-radius:18px;padding:clamp(2rem,5vw,4rem);text-align:center}
+  .pricing h2{margin:.4em auto;max-width:20ch}
+  .pricing .lead{margin:0 auto 1.6rem}
+
+  .cta{background:var(--accent);color:#fff;text-align:center}
+  .cta .eyebrow{color:rgba(255,255,255,.7)}
+  .cta h2{margin:.3em auto .6em;max-width:22ch}
+  .cta .lead{margin:0 auto 2rem;color:rgba(255,255,255,.85)}
+
+  footer.site{background:var(--ink);color:#cfd8d2;border-top:1px solid var(--line);font-size:.88rem}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:2.5rem;padding-block:clamp(3rem,5vw,4.5rem)}
+  .foot h4{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#8ba093;margin-bottom:1rem;font-weight:700}
+  .foot a,.foot li{color:#cfd8d2;list-style:none;line-height:2}
+  .foot a:hover{color:#fff}
+  .foot .brand{font-size:1.55rem;color:#fff;margin-bottom:.6rem}
+  .foot .brand b{color:var(--gold)}
+  .newsletter{display:flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:8px;overflow:hidden;margin-top:.6rem;max-width:320px}
+  .newsletter input{flex:1;background:transparent;border:0;color:#fff;padding:.7em .9em;font-family:inherit}
+  .newsletter input::placeholder{color:#8ba093}
+  .newsletter button{background:var(--gold);border:0;color:#20302a;padding:0 1em;font-weight:700;cursor:pointer}
+  .foot__bar{border-top:1px solid rgba(255,255,255,.1);padding-block:1.3rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:#8ba093;font-size:.78rem}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  .ribbon{position:fixed;right:-44px;top:22px;z-index:99;background:var(--gold);color:#20302a;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding:.4em 3rem;transform:rotate(45deg);box-shadow:0 2px 10px rgba(0,0,0,.2);font-weight:700}
+
+  @media(max-width:900px){
+    .nav__links{display:none}.burger{display:block}
+    .nav__links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:1.2rem var(--pad);gap:1.1rem}
+    .nav__cta .btn{display:none}
+    .hero{grid-template-columns:1fr;min-height:auto}
+    .hero__img{height:54vh;order:-1}
+    .grid--3,.work,.why,.steps,.quotes,.maker,.foot{grid-template-columns:1fr}
+    .why{gap:1.4rem}.steps{gap:1.4rem}
+    .maker .ph{aspect-ratio:4/3}
+  }
+  @media(max-width:600px){.work{gap:2rem}.proj .ph{aspect-ratio:4/3}}
+</style>
+</head>
+<body>
+<div class="ribbon">Prototype · B</div>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">JPJ<b>·</b>Fix</a>
+    <nav class="nav__links" id="menu">
+      <a href="#services" data-es="Servicios">Services</a>
+      <a href="#work" data-es="Proyectos">Our Work</a>
+      <a href="#process" data-es="Proceso">How it works</a>
+      <a href="#maker" data-es="Nosotros">About</a>
+      <a href="#contact" data-es="Contacto">Contact</a>
+    </nav>
+    <div class="nav__cta">
+      <button class="langtoggle" id="lang">ES</button>
+      <a href="tel:+17875550123" class="nav__phone">(787) 555-0123</a>
+      <a href="#contact" class="btn btn--solid" data-es="Agenda una cita">Book a consult</a>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- 1. HERO (split) -->
+<section class="wrap hero">
+  <div class="hero__text reveal">
+    <span class="eyebrow" data-es="Ebanistería a la medida · Puerto Rico y EE. UU.">Custom cabinetry · Puerto Rico &amp; U.S. mainland</span>
+    <h1 data-es="Ebanistería y carpintería a la medida, hecha para durar">Custom cabinetry &amp; carpentry, crafted to last</h1>
+    <p class="lead" data-es="Diseñada contigo y hecha a mano en Puerto Rico — clósets, cocinas, centros de entretenimiento y muebles empotrados. También realizamos proyectos grandes en EE. UU.">Designed with you and built by hand in Puerto Rico — closets, kitchens, media walls and built-ins. We also take on larger projects across the U.S. mainland.</p>
+    <div class="hero__cta">
+      <a href="#contact" class="btn btn--solid" data-es="Comienza tu proyecto →">Start your project →</a>
+      <a href="tel:+17875550123" class="btn btn--ghost">☎ (787) 555-0123</a>
+    </div>
+  </div>
+  <div class="hero__img reveal"><div class="ph ph--3"><span class="ph__tag" data-es="Foto principal · cocina o clóset insignia">Hero photo · signature kitchen or closet</span></div></div>
+</section>
+
+<!-- 2. TRUST -->
+<div class="trust">
+  <div class="wrap trust__row">
+    <span><span class="stars">★★★★★</span> <b>4.9</b> <span data-es="en Google">on Google</span></span>
+    <span><b data-es="Licenciados y asegurados">Licensed &amp; insured</b></span>
+    <span><b data-es="Miembro NKBA">NKBA member</b></span>
+    <span><b data-es="Garantía de 10 años">10-year guarantee</b></span>
+    <span data-es="Servimos PR y EE. UU.">Serving PR &amp; the U.S. mainland</span>
+  </div>
+</div>
+
+<!-- 3. SERVICES -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-es="Lo que hacemos">What we make</span>
+      <h2 data-es="Un taller, todos los espacios">One workshop, every room</h2>
+      <p class="lead" data-es="Diseñado, fabricado e instalado por nosotros — nunca subcontratado.">Designed, built and installed by us — never outsourced, never flat-packed.</p>
+    </div>
+    <div class="grid--3 reveal">
+      <div class="svc"><span class="svc__no">01</span><h3 data-es="Clósets a la medida">Custom Closets</h3><p data-es="Walk-in y empotrados, ajustados al detalle.">Walk-in and reach-in closets fitted to the inch.</p><a href="#" data-es="Ver más →">View details →</a></div>
+      <div class="svc"><span class="svc__no">02</span><h3 data-es="Centros de entretenimiento">Built-in Media Walls</h3><p data-es="Paredes de TV y repisas hechas a tu espacio.">TV walls and shelving made for your room.</p><a href="#" data-es="Ver más →">View details →</a></div>
+      <div class="svc"><span class="svc__no">03</span><h3 data-es="Oficinas en casa">Home Offices &amp; Studies</h3><p data-es="Escritorios y almacenaje diseñados a tu manera de trabajar.">Desks and storage designed around how you work.</p><a href="#" data-es="Ver más →">View details →</a></div>
+      <div class="svc"><span class="svc__no">04</span><h3 data-es="Cocinas">Kitchens</h3><p data-es="Gabinetes a la medida, de Shaker a contemporáneo.">Custom cabinetry, from Shaker to contemporary.</p><a href="#" data-es="Ver más →">View details →</a></div>
+      <div class="svc"><span class="svc__no">05</span><h3 data-es="Vanidades de baño">Bathroom Vanities</h3><p data-es="Vanidades resistentes a la humedad que parecen muebles.">Moisture-tolerant vanities that feel like furniture.</p><a href="#" data-es="Ver más →">View details →</a></div>
+      <div class="svc"><span class="svc__no">06</span><h3 data-es="Almacenaje y ebanistería">Custom Storage &amp; Millwork</h3><p data-es="Almacenaje que aprovecha cada rincón.">Clever storage that makes awkward spaces useful.</p><a href="#" data-es="Ver más →">View details →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. WORK -->
+<section class="section" id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow" data-es="Proyectos recientes">Recent work</span><h2 data-es="Algunos que nos enorgullecen">A few we're proud of</h2></div>
+    <div class="work">
+      <article class="proj reveal"><div class="ph ph--3"><span class="ph__tag" data-es="Foto · clóset en nogal">Project photo · walnut closet</span></div><h3 data-es="Clóset walk-in en nogal">Walnut Walk-in Closet</h3><span class="label">Condado, San Juan</span><div class="tags"><span class="tag" data-es="Clóset">Closet</span><span class="tag" data-es="Nogal">Walnut</span><span class="tag">Walk-in</span></div></article>
+      <article class="proj reveal"><div class="ph ph--2"><span class="ph__tag" data-es="Foto · centro de entretenimiento">Project photo · oak media wall</span></div><h3 data-es="Centro de entretenimiento en roble">Oak Media Wall</h3><span class="label">Dorado</span><div class="tags"><span class="tag" data-es="TV">Media</span><span class="tag" data-es="Roble">Oak</span><span class="tag" data-es="Empotrado">Built-in</span></div></article>
+      <article class="proj reveal"><div class="ph ph--5"><span class="ph__tag" data-es="Foto · cocina pintada a mano">Project photo · hand-painted kitchen</span></div><h3 data-es="Cocina pintada a mano">Hand-painted Kitchen</h3><span class="label">Guaynabo</span><div class="tags"><span class="tag" data-es="Cocina">Kitchen</span><span class="tag" data-es="Pintada">Hand-painted</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. WHY -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow" data-es="Por qué JPJ Fix">Why JPJ Fix</span><h2 data-es="Hecho bien, por gente que se preocupa">Made properly, by people who care</h2></div>
+    <div class="why reveal">
+      <div class="why__item"><h3 data-es="Diseñado y fabricado por nosotros">Designed &amp; built in-house</h3><p data-es="Un solo equipo, del boceto a la instalación.">One team from first sketch to final install.</p></div>
+      <div class="why__item"><h3 data-es="Hecho para durar">Built to last</h3><p data-es="Madera sólida y ensamblaje real.">Solid timber and real joinery.</p></div>
+      <div class="why__item"><h3 data-es="Local y personal">Local &amp; personal</h3><p data-es="Tratas con el ebanista, no con un call center.">You deal with the maker, not a call center.</p></div>
+      <div class="why__item"><h3 data-es="Garantizado">Guaranteed</h3><p data-es="Respaldado por 10 años de garantía.">Backed by our 10-year guarantee.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PROCESS -->
+<section class="section process" id="process">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow" data-es="Cómo trabajamos">How it works</span><h2 data-es="De la idea a la instalación en cinco pasos">From idea to installed in five steps</h2></div>
+    <div class="steps reveal">
+      <div class="step"><h3 data-es="Consulta">Consultation</h3><p data-es="Visita gratis para medir y entender tu idea.">A free visit to measure and understand your brief.</p></div>
+      <div class="step"><h3 data-es="Diseño y cotización">Design &amp; quote</h3><p data-es="Planos, materiales y un precio fijo claro.">Drawings, materials and a clear fixed price.</p></div>
+      <div class="step"><h3 data-es="Fabricación">Build</h3><p data-es="Hecho a mano en nuestro taller.">Hand-built in our workshop.</p></div>
+      <div class="step"><h3 data-es="Instalación">Install</h3><p data-es="Instalación limpia y cuidadosa por nuestro equipo.">Clean, careful fitting by our team.</p></div>
+      <div class="step"><h3 data-es="Servicio">Aftercare</h3><p data-es="Garantía de 10 años, a una llamada.">A 10-year guarantee, a call away.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. QUOTES -->
+<section class="section">
+  <div class="wrap">
+    <div class="quotes">
+      <blockquote class="quote reveal"><span class="stars">★★★★★</span><p data-es="«Convirtieron una esquina inútil en el mejor almacenaje de la casa. Impecable de principio a fin.»">"They turned a useless corner into the best storage in the house. Faultless from design to install."</p><footer>— Sarah &amp; Tom, Dorado · <span data-es="Centro de entretenimiento">Media wall</span></footer></blockquote>
+      <blockquote class="quote reveal"><span class="stars">★★★★★</span><p data-es="«La calidad del trabajo es de otro nivel. Siempre nos preguntan quién hizo los clósets.»">"The craftsmanship is on another level. People always ask who made our closets."</p><footer>— Priya M., Condado · <span data-es="Clóset walk-in">Walk-in closet</span></footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 8. MAKER -->
+<section class="section" id="maker" style="padding-top:0">
+  <div class="wrap maker">
+    <div class="ph ph--3 reveal"><span class="ph__tag" data-es="Retrato · el ebanista en el taller">Portrait · the maker at the bench</span></div>
+    <div class="reveal">
+      <span class="eyebrow" data-es="El ebanista">The maker</span>
+      <h2 data-es="Hola, soy la J de JPJ Fix">Hello, I'm the J in JPJ Fix</h2>
+      <p data-es="Llevo años haciendo muebles como se debe — a mano, en madera sólida, con ensambles construidos para durar.">I've spent years learning to make furniture the right way — by hand, in solid wood, with joints built to last.</p>
+      <p data-es="Al encargar una pieza trabajas directamente conmigo, del boceto a la instalación — en Puerto Rico, o en EE. UU. para proyectos grandes.">Commission a piece and you work directly with me, from first sketch to final install — here in Puerto Rico, or on the mainland for larger jobs.</p>
+      <a href="#contact" class="btn btn--ghost" data-es="Conoce el taller →">Meet the workshop →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 9. PRICING -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="pricing reveal">
+      <span class="eyebrow" data-es="Precios claros">Transparent pricing</span>
+      <h2 data-es="Clósets a la medida desde $4,500">Custom closets from around $4,500</h2>
+      <p class="lead" data-es="Cada proyecto es a la medida, pero nunca te dejamos adivinando. Cuéntanos de tu espacio y te enviamos un estimado realista en un día.">Every project is bespoke, but we'll never leave you guessing. Tell us about your space and we'll send a realistic estimate within a day.</p>
+      <a href="#contact" class="btn btn--solid" data-es="Pide un estimado →">Get a quick estimate →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 10. CTA -->
+<section class="section cta" id="contact">
+  <div class="wrap reveal">
+    <span class="eyebrow" data-es="Empecemos">Let's begin</span>
+    <h2 data-es="Agenda una consulta de diseño gratis">Book a free design consultation</h2>
+    <p class="lead" data-es="Sin compromiso — solo una conversación sobre lo que es posible en tu hogar.">No pressure, no obligation — just a conversation about what's possible in your home.</p>
+    <a href="#" class="btn btn--light" data-es="Agenda mi cita →">Book my consultation →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <div class="brand">JPJ<b>·</b>Fix</div>
+      <p data-es="Ebanistería y carpintería a la medida, hecha a mano en Puerto Rico — para PR y EE. UU.">Custom cabinetry &amp; carpentry, built by hand in Puerto Rico — serving PR and the U.S. mainland.</p>
+      <form class="newsletter" onsubmit="return false"><input type="email" placeholder="Email for our journal" data-es-ph="Tu correo"><button data-es="Únete">Join</button></form>
+    </div>
+    <div><h4 data-es="Servicios">Services</h4><ul><li><a href="#" data-es="Clósets a la medida">Custom Closets</a></li><li><a href="#" data-es="Centros de entretenimiento">Media Walls</a></li><li><a href="#" data-es="Oficinas en casa">Home Offices</a></li><li><a href="#" data-es="Cocinas">Kitchens</a></li><li><a href="#" data-es="Vanidades de baño">Bathroom Vanities</a></li></ul></div>
+    <div><h4 data-es="Dónde servimos">Areas served</h4><ul><li>San Juan</li><li>Dorado</li><li>Guaynabo</li><li>Bayamón &amp; Ponce</li><li data-es="EE. UU. (proyectos grandes)">U.S. mainland (larger projects)</li></ul></div>
+    <div><h4 data-es="Contáctanos">Get in touch</h4><ul><li><a href="mailto:info@jpjfix.com">info@jpjfix.com</a></li><li><a href="tel:+17875550123">(787) 555-0123</a></li><li><a href="#" data-es="Escríbenos por WhatsApp">WhatsApp us</a></li><li style="margin-top:.6rem"><a href="#">Instagram</a> · <a href="#">Houzz</a></li></ul></div>
+  </div>
+  <div class="wrap foot__bar"><span data-es="© 2026 JPJ Fix — prototipo, contenido e imágenes de ejemplo.">© 2026 JPJ Fix — prototype, placeholder content &amp; imagery.</span><span data-es="Privacidad · Términos">Privacy · Terms</span></div>
+</footer>
+
+<script>
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40));
+  document.getElementById('burger').onclick=()=>document.getElementById('menu').classList.toggle('open');
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const T=document.getElementById('lang');let es=false;
+  function setLang(toES){
+    document.querySelectorAll('[data-es]').forEach(el=>{if(!el.dataset.en)el.dataset.en=el.textContent;el.textContent=toES?el.dataset.es:el.dataset.en;});
+    document.querySelectorAll('[data-es-ph]').forEach(el=>{if(!el.dataset.enPh)el.dataset.enPh=el.placeholder;el.placeholder=toES?el.dataset.esPh:el.dataset.enPh;});
+    document.documentElement.lang=toES?'es':'en';T.textContent=toES?'EN':'ES';es=toES;
+  }
+  T.onclick=()=>setLang(!es);
+</script>
+</body>
+</html>
