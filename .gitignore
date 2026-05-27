@@ -1,0 +1,10 @@
+jpjfix-2026-05-26
+
+# OS
+.DS_Store
+
+# Generated screenshot artifacts — large (~260MB) and regenerable, kept out of
+# git history. The markdown research and research/screenshots/INDEX.md are tracked.
+research/screenshots/**/*.png
+research/screenshots/_capture-log.txt
+prototypes/_previews/
